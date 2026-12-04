@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LunchGO G1 美国市场与 Amazon 竞品分析</title>
+<style>
+  :root{
+    --ink:#1c2430; --ink2:#4a5568; --ink3:#8494a7;
+    --bg:#f6f7f9; --card:#ffffff; --line:#e3e8ee;
+    --accent:#c2410c; --accent-soft:#fdf0e7;
+    --wireless:#e76f51; --plugin:#2a9d8f; --g1:#b42318;
+    --blue:#1d4ed8; --amber:#b45309; --green:#047857; --purple:#6d28d9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7; font-size:15px;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:0 20px 80px;}
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,#182233 0%,#24344d 60%,#31435f 100%);
+    color:#fff; padding:56px 20px 48px; margin-bottom:36px;
+  }
+  .hero .wrap{padding-bottom:0;}
+  .hero .kicker{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#9fb4cf; margin-bottom:14px;}
+  .hero h1{font-size:30px; line-height:1.35; margin-bottom:14px; font-weight:700;}
+  .hero .conclusion{
+    font-size:17px; line-height:1.8; color:#e8eef6; max-width:860px;
+    border-left:3px solid #f4a261; padding-left:16px; margin:18px 0 8px;
+  }
+  .hero .meta{font-size:13px; color:#8fa3bd; margin-top:18px;}
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:30px;}
+  .kpi{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:16px 18px;}
+  .kpi .v{font-size:26px; font-weight:700; color:#ffd9a8; font-variant-numeric:tabular-nums;}
+  .kpi .v small{font-size:14px; font-weight:500; color:#f4c98f;}
+  .kpi .l{font-size:12.5px; color:#a9bcd4; margin-top:4px; line-height:1.5;}
+  /* ---------- Sections ---------- */
+  section{margin:44px 0;}
+  h2{font-size:22px; margin-bottom:6px; padding-left:12px; border-left:4px solid var(--accent); line-height:1.4;}
+  .sub{color:var(--ink3); font-size:13px; margin-bottom:18px; padding-left:16px;}
+  h3{font-size:16.5px; margin:26px 0 10px;}
+  p{margin:10px 0;}
+  ul,ol{margin:10px 0 10px 22px;}
+  li{margin:6px 0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:14px 0;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
+  /* evidence badges */
+  .tag{display:inline-block; font-size:11.5px; font-weight:600; border-radius:5px; padding:1px 8px; margin-right:6px; vertical-align:1px; white-space:nowrap;}
+  .t-claim{background:#eef2ff; color:var(--blue); border:1px solid #c7d2fe;}
+  .t-est{background:#fff7ed; color:var(--amber); border:1px solid #fed7aa;}
+  .t-review{background:#f5f3ff; color:var(--purple); border:1px solid #ddd6fe;}
+  .t-judge{background:#ecfdf5; color:var(--green); border:1px solid #a7f3d0;}
+  .legend-inline{font-size:12.5px; color:var(--ink3); margin:8px 0;}
+  /* ---------- Charts ---------- */
+  .chart-box{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px 14px; margin:14px 0;}
+  .chart-title{font-size:15px; font-weight:700; margin-bottom:2px;}
+  .chart-note{font-size:12px; color:var(--ink3); margin-bottom:10px;}
+  .chart-src{font-size:11.5px; color:var(--ink3); margin-top:8px; border-top:1px dashed var(--line); padding-top:8px;}
+  svg text{font-family:inherit;}
+  .axis{stroke:#cbd5e1; stroke-width:1;}
+  .grid-line{stroke:#edf1f5; stroke-width:1;}
+  .axis-label{font-size:10.5px; fill:#8494a7;}
+  .bar-label{font-size:10.5px; fill:#4a5568; font-variant-numeric:tabular-nums;}
+  /* ---------- Table ---------- */
+  .table-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;}
+  .fbtn{border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 14px; font-size:13px; cursor:pointer; color:var(--ink2);}
+  .fbtn.active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff;}
+  table{border-collapse:collapse; width:100%; min-width:980px; font-size:13px;}
+  th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#f1f5f9; font-size:12.5px; white-space:nowrap; position:sticky; top:0;}
+  th.sortable{cursor:pointer; user-select:none;}
+  th.sortable:hover{background:#e2e8f0;}
+  th .arrow{font-size:10px; color:var(--accent); margin-left:3px;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  tr.g1row td{background:#fef3f2;}
+  tr.variant td{background:#fafbfc; color:var(--ink2);}
+  tr:hover td{background:#f8fafc;}
+  tr.g1row:hover td{background:#feeceb;}
+  .pill{display:inline-block; font-size:11px; border-radius:10px; padding:0 8px; font-weight:600;}
+  .p-main{background:#fee2e2; color:#b91c1c;}
+  .p-var{background:#e2e8f0; color:#475569;}
+  .p-wl{background:#fde8e0; color:#c2410c;}
+  .p-plug{background:#dcf3ef; color:#0f766e;}
+  .prod-cell{display:flex; gap:10px; align-items:center; min-width:220px;}
+  .prod-img{width:52px; height:52px; border-radius:8px; object-fit:cover; border:1px solid var(--line); flex:none; background:#fff;}
+  .img-fallback{width:52px; height:52px; border-radius:8px; border:1px dashed #cbd5e1; flex:none;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:9.5px; color:#64748b; background:#f8fafc; line-height:1.25; padding:3px;}
+  .asin{font-size:11px; color:var(--ink3);}
+  .asin a{color:var(--blue); text-decoration:none;}
+  .asin a:hover{text-decoration:underline;}
+  .feat{font-size:12px; color:var(--ink2); min-width:200px;}
+  /* ---------- misc ---------- */
+  .callout{border-left:4px solid var(--amber); background:#fffbeb; border-radius:0 10px 10px 0; padding:14px 18px; margin:14px 0; font-size:14px;}
+  .callout.red{border-color:var(--g1); background:#fef3f2;}
+  .callout.green{border-color:var(--green); background:#ecfdf5;}
+  .kv{display:grid; grid-template-columns:150px 1fr; gap:4px 14px; font-size:13.5px; margin:8px 0;}
+  .kv dt{color:var(--ink3);} .kv dd{margin:0;}
+  .src-list{font-size:13px; word-break:break-all;}
+  .src-list li{margin:8px 0;}
+  .src-list a{color:var(--blue);}
+  footer{margin-top:60px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--ink3);}
+  @media (max-width:820px){
+    .kpis{grid-template-columns:1fr 1fr;}
+    .grid2,.grid3{grid-template-columns:1fr;}
+    .hero h1{font-size:24px;}
+  }
+  @media print{
+    body{background:#fff; font-size:12px;}
+    .hero{background:#182233 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .card,.chart-box,.table-scroll{break-inside:avoid; border:1px solid #ccc;}
+    section{break-inside:avoid-page;}
+    .fbtn{display:none;}
+    a{color:#1c2430; text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">LunchGO G1 · 美国市场 · Amazon 竞品对标 · 数据口径 2026-12-04</div>
+    <h1>高价无线加热饭盒：付费需求已被验证，但 G1 的溢价理由尚未被验证</h1>
+    <p class="conclusion">G1 在 Amazon 以 $189.99 快照价实现近 12 个月约 4,206 台、约 $80.7 万的第三方估算销售额，证明 $150+ 价位存在真实但小众的付费人群；然而 $63–$76 的无线竞品已提供"按饭点加热"的核心价值且出货量领先一个数量级，G1 的触屏、316 内胆与配件套装能否支撑 2.5 倍溢价，只能由实物实测与愿付价格验证回答——建议先买样测试，暂缓开模。</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">4,206 <small>台</small></div><div class="l">G1 近 12 月父体估算销量（2025-12 ～ 2026-11，第三方估算）</div></div>
+      <div class="kpi"><div class="v">$807,152</div><div class="l">G1 近 12 月父体估算销售额（月成交口径，非当前价×销量）</div></div>
+      <div class="kpi"><div class="v">546 <small>台</small></div><div class="l">G1 2026-11 父体估算销量（取代表 ASIN 返回值 546，不累加变体）</div></div>
+      <div class="kpi"><div class="v">$189.99</div><div class="l">74Wh Amazon 快照价（Listing 当前标价，与历史成交口径不同）</div></div>
+    </div>
+    <div class="meta">销量与销售额：卖家精灵 ASIN 销售趋势工具（第三方估算）｜快照字段：Amazon 美国站 Listing，2026-12-04 查询｜只统计到 2026-11 完整月</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="legend-inline">证据标注约定：
+  <span class="tag t-claim">产品宣称</span>厂商 / Listing 自述，未经独立实测 ·
+  <span class="tag t-est">第三方估算</span>卖家精灵等工具推算，非 Amazon 官方 ·
+  <span class="tag t-review">评论样本</span>少量可读低星评论归纳，不构成故障率 ·
+  <span class="tag t-judge">商业判断</span>本报告基于上述证据的推断
+</p>
+
+<!-- ================= 1 产品与渠道 ================= -->
+<section id="s1">
+  <h2>1｜产品与渠道</h2>
+  <div class="sub">G1 是什么、在哪卖、各渠道扮演什么角色</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">产品现状</h3>
+      <p><span class="tag t-claim">产品宣称</span>G1 标准版 74Wh，标称 1–2 餐；长续航版 103Wh，标称 2–3 餐。两版均为 1.2 L、316 不锈钢内胆、2.8 英寸触屏。加热板最高设定 250°F——这是加热板温度而非食物中心温度。官方建议拔掉充电线再加热，预约加热须保持开机。配 45W USB-C GaN 充电方案，冰袋为被动保冷。</p>
+      <p><span class="tag t-est">第三方估算</span>Amazon 上 74Wh 黑色、74Wh 灰色、103Wh 黑色三个子 ASIN 挂在同一父体（B0HC37QNWF）下，星级 4.5、评分数 219 为变体共享，不能相加。</p>
+      <div class="callout"><strong>证据缺口：</strong>暂无足够公开的满盒实测中心温度、保冷时间与整机耐久数据。"250°F"不能被当作食物安全温度的证据。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">渠道矩阵</h3>
+      <dl class="kv">
+        <dt>Amazon 美国站</dt><dd>主销售渠道。LUNCHGO Direct 销售、Amazon 配送（FBA）。</dd>
+        <dt>TikTok Shop</dt><dd>品牌零售渠道。页面快照显示店铺累计 1,841 Sold（含主机约 1,400 与 293、替换内胆 50），为页面累计显示口径，快照之间不强行加总，也不用展示价推 GMV。</dd>
+        <dt>独立站</dt><dd>曾显示 74Wh $209.99、103Wh $259.99，快照时已售罄并导流 Amazon；团购 10 台起询。</dd>
+        <dt>Kickstarter</dt><dd>早期验证渠道：HK$646,426（港币）、425 名支持者。</dd>
+        <dt>其他</dt><dd>eBay 有转售（未确认授权）；加拿大网店与 Snapklik 为可见跨境挂牌。未确认美国大型零售平台有官方入驻。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 Amazon 销量对标 ================= -->
+<section id="s2">
+  <h2>2｜Amazon 销量对标</h2>
+  <div class="sub">G1 的 12 个月走势、与无线竞品的量级差距、价格-销量格局</div>
+
+  <div class="chart-box">
+    <div class="chart-title">图 1 · G1 父体近 12 个月估算销量与销售额（2025-12 ～ 2026-11）</div>
+    <div class="chart-note">单位：台（柱，左轴）／美元（线，右轴）。月度数据为第三方估算口径。</div>
+    <svg id="chartTrend" viewBox="0 0 960 340" width="100%" role="img" aria-label="G1 12个月销量趋势图"></svg>
+    <div class="chart-src">来源：卖家精灵 ASIN 销售趋势工具，代表 ASIN B0F8P7DB4L 返回的父体曲线，2026-12-04 查询。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="chart-box">
+      <div class="chart-title">图 2 · 无线竞品 2026-11 父体估算销量（含 G1）</div>
+      <div class="chart-note">单位：台。EAST OAK 约为 G1 的 10.2 倍。</div>
+      <svg id="chartBar" viewBox="0 0 470 330" width="100%" role="img" aria-label="无线竞品11月销量横条图"></svg>
+      <div class="chart-src">来源：卖家精灵，2026-12-04。样本 8 个无线父体，偏头部，不代表美国全市场。</div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">图 3 · Amazon 快照价 × 2026-11 估算销量</div>
+      <div class="chart-note">横轴：快照价（美元）；纵轴：11 月父体估算销量（台）。注意：快照价与历史月成交是两个口径。</div>
+      <svg id="chartScatter" viewBox="0 0 470 330" width="100%" role="img" aria-label="价格与销量散点图"></svg>
+      <div class="chart-src">来源：卖家精灵 + Amazon Listing 快照，2026-12-04。圆点为无线竞品，方块为插电替代，G1 单独高亮。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">怎么读这三张图</h3>
+    <ul>
+      <li><span class="tag t-est">第三方估算</span>G1 月度销量在 217–546 台之间爬坡，2026-06 起中枢上移，11 月达 546 台、约 $104,472——增长趋势真实存在（在第三方估算口径内），但绝对量级仍小。</li>
+      <li><span class="tag t-est">第三方估算</span>EAST OAK 代表款快照价 $75.99 是 G1 的约 1/2.5，11 月销量却是 G1 的 10.2 倍；LunchEAZE Core（$110.46）与 Drafin（$62.65）也都在 3,000 台以上。无线品类的出货重心在 $60–$110。</li>
+      <li><span class="tag t-judge">商业判断</span>散点图呈现清晰的"价格越高、销量越小"分布，G1 独居右上角高价位低销量区。这说明 $150+ 价位有付费需求但天花板低；EAST OAK 的 LQS（90）与 G1（100）不同，LQS 不能解释为销量的因果变量。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">样本合计（估算口径汇总）</h3>
+    <div class="table-scroll">
+      <table style="min-width:640px">
+        <thead><tr><th>样本</th><th class="num">父体数</th><th class="num">10月估算销量</th><th class="num">10月估算销售额</th><th class="num">11月估算销量</th><th class="num">11月估算销售额</th></tr></thead>
+        <tbody>
+          <tr><td>无线（含 LunchGO）</td><td class="num">8</td><td class="num">11,034</td><td class="num">$929,104</td><td class="num">18,085</td><td class="num">$1,584,202</td></tr>
+          <tr><td>插电</td><td class="num">4</td><td class="num">29,145</td><td class="num">$888,582</td><td class="num">28,962</td><td class="num">$825,643</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink3)">样本 8 个无线父体、4 个插电父体，偏头部。样本不能当美国全市场，也不能当市场份额的分母。</p>
+  </div>
+</section>
+
+<!-- ================= 3 Listing 对标 ================= -->
+<section id="s3">
+  <h2>3｜Listing 对标</h2>
+  <div class="sub">点击表头可按价格、评分数、LQS、11 月销量排序；按钮筛选无线与插电。星级与评分数为 Listing 快照，变体共享、不能相加。</div>
+  <div class="table-tools">
+    <span style="font-size:13px;color:var(--ink3)">筛选：</span>
+    <button class="fbtn active" data-filter="all">全部</button>
+    <button class="fbtn" data-filter="wireless">无线（含 G1 与变体）</button>
+    <button class="fbtn" data-filter="plugin">插电替代</button>
+  </div>
+  <div class="table-scroll">
+    <table id="listingTable">
+      <thead>
+        <tr>
+          <th>产品 / ASIN</th>
+          <th>分组</th>
+          <th class="num sortable" data-key="price">标价 USD<span class="arrow"></span></th>
+          <th class="num sortable" data-key="rating">星级</th>
+          <th class="num sortable" data-key="reviews">评分数<span class="arrow"></span></th>
+          <th class="num sortable" data-key="lqs">LQS<span class="arrow"></span></th>
+          <th class="num">Lunch Boxes 排名</th>
+          <th class="num sortable" data-key="nov">11月估算销量<span class="arrow"></span></th>
+          <th class="num">11月估算销售额</th>
+          <th>核心特点</th>
+        </tr>
+      </thead>
+      <tbody id="listingBody"></tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink3);margin-top:8px">"计入同一父体"＝该变体销量已包含在 G1 父体估算中，不重复统计。缺失用"—"，区别于 0。LQS 为卖家精灵指标。Lunch Boxes 为子类目排名，数字越小越靠前。主图来自 Amazon 图片地址，离线加载失败时显示品牌型号占位。</p>
+</section>
+
+<!-- ================= 4 技术与用户体验 ================= -->
+<section id="s4">
+  <h2>4｜技术与用户体验</h2>
+  <div class="sub">哪些是已核对的实物 / Listing 特点，哪些只是溢价假设</div>
+  <div class="card">
+    <h3 style="margin-top:0">G1 五项卖点的证据分级</h3>
+    <div class="table-scroll">
+      <table style="min-width:720px">
+        <thead><tr><th>卖点</th><th>证据状态</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2.8 英寸触屏</strong></td><td><span class="tag t-claim">产品宣称</span>已核对 Listing</td><td>Listing 与官网一致。触屏本身不构成加热性能优势，价值在交互与预约设置体验，需实测验证是否显著优于按键方案。</td></tr>
+          <tr><td><strong>316 不锈钢内胆</strong></td><td><span class="tag t-claim">产品宣称</span>已核对 Listing</td><td>相对插电替代常见的 304 是不锈钢牌号差异，属于材质叙事；对加热效果的影响未见公开实测。</td></tr>
+          <tr><td><strong>74Wh / 103Wh 双版本</strong></td><td><span class="tag t-claim">产品宣称</span>已核对 Listing</td><td>标称 1–2 餐 / 2–3 餐。竞品的"10,000–27,000mAh"缺少同口径电压，不换算成 Wh 直接对比。</td></tr>
+          <tr><td><strong>USB-C + 45W GaN</strong></td><td><span class="tag t-claim">产品宣称</span>已核对 Listing</td><td>充电便利性是真实差异点；但官方要求拔掉充电线再加热，削弱"边充边用"想象。</td></tr>
+          <tr><td><strong>配件套装 / 冰袋</strong></td><td><span class="tag t-claim">产品宣称</span>已核对 Listing</td><td>冰袋为被动保冷，保冷时长无公开实测；套装价值需与"裸机+自配保温包"的低价组合比较。</td></tr>
+          <tr><td><strong>加热到 250°F</strong></td><td><span class="tag t-claim">产品宣称</span>易误读</td><td>250°F 是加热板设定，屏幕显示对应加热板，不能当食物中心温度。USDA 要求剩菜复热内部达 165°F（74°C），是否达标必须实测。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout red"><span class="tag t-judge">商业判断</span><strong>消费者凭什么多付钱？</strong>当 $63–$76 的竞品也能按饭点加热时，G1 可讲的理由只剩：交互体验（触屏预约）、材质叙事（316）、充电方案（USB-C GaN）、套装完整度与品牌服务。这些都是"体验溢价"而非"功能独占"，而体验溢价的成立与否，只能由满盒实测（中心温度、冷热梯度、预约准点、剩余电量）和愿付价格测试回答。候选 $129 定价目前仅是待验证的价格假设。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">竞品技术坐标（官网规格，不与 Amazon 销量混算）</h3>
+    <ul>
+      <li><span class="tag t-claim">产品宣称</span><strong>EAST OAK：</strong>Amazon 代表款 Large 为 5.5 杯，带按用餐时点预约和记忆功能；官方另有 XL 6.3 杯页面，仅用于证明该品牌的预约逻辑，XL 容量不套用到 Amazon 代表款。</li>
+      <li><span class="tag t-claim">产品宣称</span><strong>LunchEAZE：</strong>Core 官网 $119.95 起；Pro 官网 $199.95 起且支持插电加热——Pro 的插电功能只放在 Pro 规格对比，不套到 Core。</li>
+      <li><span class="tag t-claim">产品宣称</span><strong>HeatsBox GO：</strong>美国官网约 $199、925mL、支持 App 与手动控制，15–25 分钟为厂商宣称——与 G1 同处 $199 价位，是更直接的高端对标。</li>
+      <li><span class="tag t-claim">产品宣称</span><strong>HOTLOGIC Mini 车载版：</strong>官网 $39.95，代表"有车载电源"场景下的极低价替代。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 5 市场容量 ================= -->
+<section id="s5">
+  <h2>5｜市场容量</h2>
+  <div class="sub">关键词需求与样本出货规模（2026-10，Amazon 美国站，卖家精灵）</div>
+  <div class="card">
+    <div class="table-scroll">
+      <table style="min-width:680px">
+        <thead><tr><th>关键词</th><th class="num">月搜索量</th><th class="num">估算购买</th><th class="num">工具均价</th><th class="num">同比</th></tr></thead>
+        <tbody>
+          <tr><td>heated lunch box</td><td class="num">149,774</td><td class="num">4,823</td><td class="num">$24.99</td><td class="num">+17.32%</td></tr>
+          <tr><td>cordless heated lunch box</td><td class="num">26,650</td><td class="num">232</td><td class="num">$64.99</td><td class="num">+334.32%</td></tr>
+          <tr><td>heated lunch box cordless</td><td class="num">14,020</td><td class="num">137</td><td class="num">$59.99</td><td class="num">+155.93%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul style="margin-top:12px">
+      <li><span class="tag t-est">第三方估算</span>大盘词的工具均价 $24.99 说明品类成交主力仍是插电低价款；两个"cordless"词增速极高（+334% / +156%）但基数小、工具均价 $60–$65，与低价无线竞品的出货价位吻合。搜索与购买口径不能跨词相加。</li>
+      <li><span class="tag t-est">第三方估算</span>11 月样本出货：无线 18,085 台 / 约 $158 万，插电 28,962 台 / 约 $83 万——无线在销售额上已超过插电样本，但样本偏头部，不能当市场份额分母。</li>
+      <li><span class="tag t-judge">商业判断</span>无线化是真实且加速的需求迁移；但按当前关键词购买转化与均价结构，$150+ 价位段的可及市场远小于 $60–$110 段，G1 的体量预期应按"高端小众"而非"品类主流"设定。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 6 用户画像 ================= -->
+<section id="s6">
+  <h2>6｜用户画像</h2>
+  <div class="sub">工地、外勤、卡车司机、礼物购买者——"有电源"与"没有电源"是两个市场</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">没有电源：无线是真需求</h3>
+      <p><strong>工地工人、野外/线路外勤、无休息室的流动岗位。</strong>现场没有 110V 插座，车辆不在身边或不允许用车电，插电饭盒物理上不可用——电池加热是唯一解，"按饭点自动热好"直接对应排班固定的用餐时点。这是 G1 与所有无线竞品共同的基本盘，也是 cordless 关键词暴涨的来源。</p>
+      <p><span class="tag t-judge">商业判断</span>该人群对价格敏感（工具均价 $60–$65 的 cordless 词转化即证据），除非 G1 的可靠性与体验被实测证明显著更好，否则多数人会选 $63–$76。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">有电源：插电是强替代</h3>
+      <p><strong>卡车司机、有车一族、办公室人群。</strong>12/24V 车载接口或工位插座随手可得，$22–$40 的插电款（TRAVELISIMO 26,116 条评分、11 月估算 11,128 台）已经解决问题，还不用担心电池衰减。无线在这个场景里没有功能增量，只有"不用找线"的便利增量。</p>
+      <p><span class="tag t-judge">商业判断</span>卡车司机内容营销常把两个场景混讲；实际上车载场景的大部分销量会被插电头部吃掉，无线的真正战场是"连车电都够不到"的岗位。</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">礼物购买者：高价段的隐藏买家</h3>
+    <p><span class="tag t-judge">商业判断</span>$189.99 的定价、触屏与套装完整度、礼品化的开箱体验，使 G1 天然适合"送给工地/外勤的家人"这一礼物场景——买家本人不比价、不看 mAh，看的是体面和"最好的那个"。这可以解释高价位小批量成交的存在，也意味着 G1 的 Listing 叙事应同时服务"自用比价者"与"送礼决策者"两类访客；该假设可通过评论语义与节日销量波动进一步验证。</p>
+  </div>
+</section>
+
+<!-- ================= 7 差评主题 ================= -->
+<section id="s7">
+  <h2>7｜差评主题</h2>
+  <div class="sub">从故障评论反推产品验证重点（G1 可读 1–3 星文字评论 9 条，主题可重叠，8 条标记已验证购买）</div>
+  <div class="grid3">
+    <div class="card">
+      <h3 style="margin-top:0">充电 / 开机 / 停工 · 6/9</h3>
+      <p><span class="tag t-review">评论样本</span>充电异常、无法开机、使用一段时间后停工。这是无线加热饭盒的第一大失效簇——电池、充电管理与固件的耐久是品类级风险。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">慢 / 热不均 · 2/9</h3>
+      <p><span class="tag t-review">评论样本</span>加热慢或受热不均，直接指向"加热板设定 250°F ≠ 食物中心温度达标"的隐忧，必须用满盒实测中心温度与冷热梯度验证。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">换修摩擦 · ≥4/9</h3>
+      <p><span class="tag t-review">评论样本</span>至少 4 条涉及换修过程摩擦。高价产品的售后体验是溢价的一部分，售后摩擦对 $190 价位的伤害远大于对 $60 价位。</p>
+    </div>
+  </div>
+  <div class="card">
+    <ul style="margin-top:0">
+      <li><span class="tag t-review">评论样本</span>另有一条 103Wh 四星买家反馈"只预设到第一餐"，属个案待验证——若属实，将直接削弱 103Wh"2–3 餐"的核心卖点。</li>
+      <li><span class="tag t-review">评论样本</span>EAST OAK、Drafin 的低星样本同样存在充电与加热失效，说明这是品类级工程难题；但样本量太小，不能比较实际故障率。</li>
+    </ul>
+    <div class="callout"><span class="tag t-judge">商业判断</span><strong>买样实测清单：</strong>同初温、同重量，用冷藏米饭配肉与炖菜测中心温度、冷热梯度、预约准点与剩余电量；加测日常充电循环、停放后重启、卡扣与密封。食品安全口径采用 USDA 指引：剩菜复热内部温度需达 165°F（74°C），易腐食品需事先保冷。</div>
+  </div>
+</section>
+
+<!-- ================= 8 项目结论 ================= -->
+<section id="s8">
+  <h2>8｜项目结论</h2>
+  <div class="sub">对开头五个问题的直接回答</div>
+  <div class="card">
+    <ol style="margin-top:0">
+      <li><strong>高价段有付费需求吗？</strong><span class="tag t-est">第三方估算</span>有，但小众。G1 以 $189.99 实现近 12 月约 4,206 台、$80.7 万，且月度中枢在上移；然而其 11 月销量仅为 EAST OAK 的约 1/10，出货重心明确在 $60–$110。</li>
+      <li><strong>谁最接近 G1？谁领先？</strong>场景与功能上 EAST OAK Large（$75.99，预约+记忆）是最直接的性价比对手，11 月 5,552 台、2,359 条评分全面领先；LunchEAZE Core（$110.46，美国专营品牌）是人群与品牌叙事最接近者；HeatsBox GO（约 $199，官网口径）是价格带上唯一同档。出货量、评分数领先者均为 EAST OAK；价格上 G1 最高。</li>
+      <li><strong>哪些是实物特点、哪些是溢价假设？</strong>触屏、316 内胆、74/103Wh、USB-C、配件套装均为已核对的 Listing/官网特点；但它们能否支撑 2.5 倍溢价是未验证假设。竞品同样能按饭点加热时，多付钱的理由只能是实测更好的加热表现、更顺的交互和更省心的售后——这三点目前都缺公开证据。</li>
+      <li><strong>四类买家为什么买？</strong>工地/外勤：无电源，电池加热是唯一解；卡车司机：多有车载电源，插电 $22–$40 已够用，无线仅有便利增量；办公室：插电主导；礼物购买者：为"最好的那个"付溢价，是高价段最可能的买家。</li>
+      <li><strong>值得买样吗？值得现在开模吗？</strong><span class="tag t-judge">商业判断</span><strong>值得买样</strong>——$63–$110 无线款 + G1 同时购入做同口径实测，验证中心温度、预约准点、充电耐久与 103Wh 两餐能力。<strong>暂缓开模</strong>——候选 $129 仅是待验证价格假设；开模决策应等实测数据、愿付价格测试与售后成本估算齐备后再做。</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 9 来源 ================= -->
+<section id="s9">
+  <h2>9｜来源与口径</h2>
+  <div class="sub">外查如有新增来源，须标注日期与新增事实；本报告未新增外部来源</div>
+  <div class="card">
+    <ul class="src-list" style="margin-top:0">
+      <li>LunchGO 美国独立站：<a href="https://www.lunchgobox.com/">lunchgobox.com</a>；官方 FAQ：<a href="https://www.lunchgobox.com/pages/faq">/pages/faq</a>；团购：<a href="https://www.lunchgobox.com/pages/lunchgo-for-business">/pages/lunchgo-for-business</a></li>
+      <li>LunchGO 美国 Amazon 品牌店：<a href="https://www.amazon.com/stores/LUNCHGO/page/101B3AE0-9FDE-433B-A144-0EF2DBA600E7">amazon.com/stores/LUNCHGO</a>（各 ASIN 链接见第 3 节表格）</li>
+      <li>LunchGO TikTok Shop 美国：<a href="https://shop.tiktok.com/us/store/lunchgo/7494275554985870958">shop.tiktok.com/us/store/lunchgo</a></li>
+      <li>LunchGO Kickstarter 项目：<a href="https://www.kickstarter.com/projects/446529959/lunchgo-the-self-heating-lunchbox">kickstarter.com（HK$646,426 / 425 人）</a></li>
+      <li>EAST OAK XL 官方产品页：<a href="https://www.eastoak.com/products/xl-cordless-electric-lunch-box">eastoak.com/products/xl-cordless-electric-lunch-box</a></li>
+      <li>LunchEAZE 官网产品矩阵：<a href="https://www.luncheaze.com/shop/">luncheaze.com/shop</a>；LunchEAZE Pro：<a href="https://www.luncheaze.com/product/luncheaze-pro/">/product/luncheaze-pro</a></li>
+      <li>HeatsBox GO 美国官网：<a href="https://heatsbox.us/products/heatsbox-go">heatsbox.us/products/heatsbox-go</a></li>
+      <li>HOTLOGIC 12V 车载版：<a href="https://hotlogic.com/products/hotlogic-mini-12v">hotlogic.com/products/hotlogic-mini-12v</a></li>
+      <li>USDA FSIS 剩菜复热要求：<a href="https://ask.fsis.usda.gov/article/What-methods-of-reheating-food-are-safe">ask.fsis.usda.gov</a>（复热内部 165°F / 74°C）</li>
+      <li>卖家精灵：美国站 ASIN 月度销售趋势、关键词选品与评论接口，2026-12-04 查询。Amazon 链接用于核对商品身份，第三方估算销量以卖家精灵数据为准。</li>
+    </ul>
+    <div class="callout" style="margin-bottom:0"><strong>口径备忘：</strong>月度销量/销售额为第三方估算；快照价与历史月成交是两个口径，不能用当前价格乘历史销量替换月销售额；只统计到 2026-11 完整月；G1 父体取代表 ASIN B0F8P7DB4L 曲线，11 月取 546 台（变体接口回传 545–553 之间），不累加变体；星级/评分数变体共享不相加；原字段重量混有包装与整机口径，不作净重比较；样本偏头部，不能当全市场或份额分母；缺失用"—"区别于 0。</div>
+  </div>
+</section>
+
+<footer>
+  LunchGO G1 美国市场与 Amazon 竞品分析 · 数据口径 2026-12-04 · 单文件离线报告，图表与表格均由内嵌 CSS/JS 渲染，无外部依赖。<br>
+  本报告包含第三方估算数据与商业判断，不构成投资或采购承诺；所有"产品宣称"以厂商页面为准，所有估算以工具口径为准。
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ================= 数据 ================= */
+var PRODUCTS = [
+ {name:"G1 74Wh 黑色全套", brand:"LUNCHGO", asin:"B0F8P7DB4L", url:"https://www.amazon.com/dp/B0F8P7DB4L",
+  img:"https://m.media-amazon.com/images/I/41CaSnUR23L._AC_US600_.jpg",
+  group:"main", price:189.99, rating:4.5, reviews:219, lqs:100, lb:153, oct:453, nov:546, rev:104472,
+  feat:"1.2 L｜316 不锈钢｜2.8 英寸触屏｜按用餐时点预约｜USB-C｜加热板最高设定 250°F"},
+ {name:"G1 103Wh 黑色全套", brand:"LUNCHGO", asin:"B0G52L3VJ9", url:"https://www.amazon.com/dp/B0G52L3VJ9",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41CaSnUR23L._AC_US600_.jpg",
+  group:"variant", price:229.99, rating:4.5, reviews:219, lqs:100, lb:119, oct:null, nov:null, rev:null,
+  feat:"1.2 L｜316 不锈钢｜103Wh｜标称 2–3 餐"},
+ {name:"G1 74Wh 灰色全套", brand:"LUNCHGO", asin:"B0F8PDBMCW", url:"https://www.amazon.com/dp/B0F8PDBMCW",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41kKrMzHwFL._AC_US600_.jpg",
+  group:"variant", price:189.99, rating:4.5, reviews:219, lqs:100, lb:118, oct:null, nov:null, rev:null,
+  feat:"1.2 L｜316 不锈钢｜74Wh｜同款不同颜色"},
+ {name:"EAST OAK Large 黑色", brand:"EAST OAK", asin:"B0DJVXJL89", url:"https://www.amazon.com/dp/B0DJVXJL89",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41iE9rvS4EL._AC_US600_.jpg",
+  group:"wireless", price:75.99, rating:4.0, reviews:2359, lqs:90, lb:13, oct:3473, nov:5552, rev:469088,
+  feat:"5.5 杯（约 1.3 L）｜标称 10,000mAh｜设定用餐时点｜记忆功能｜可拆分隔"},
+ {name:"LunchEAZE Core Gen 2", brand:"LunchEAZE", asin:"B0DR3JPGPT", url:"https://www.amazon.com/dp/B0DR3JPGPT",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41AKul-LM2L._AC_US600_.jpg",
+  group:"wireless", price:110.46, rating:4.4, reviews:811, lqs:70, lb:18, oct:885, nov:3112, rev:380722,
+  feat:"4 杯｜无线｜预约｜美国专营品牌"},
+ {name:"Drafin XL", brand:"Drafin", asin:"B0FZ9QH4CS", url:"https://www.amazon.com/dp/B0FZ9QH4CS",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41XwjGSiJoL._AC_US600_.jpg",
+  group:"wireless", price:62.65, rating:4.4, reviews:618, lqs:80, lb:43, oct:1834, nov:3358, rev:210379,
+  feat:"1.5 L / 6.3 杯｜标称 100W、20,000mAh"},
+ {name:"EDCREATY 1.5 L", brand:"EDCREATY", asin:"B0FL7GB9CB", url:"https://www.amazon.com/dp/B0FL7GB9CB",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51Eelp4bB4L._AC_US600_.jpg",
+  group:"wireless", price:62.99, rating:4.3, reviews:381, lqs:80, lb:55, oct:1926, nov:1382, rev:96726,
+  feat:"1.5 L / 6.3 杯｜标称 100W｜可拆分隔"},
+ {name:"Omboos XL", brand:"Omboos", asin:"B0HGFBDG6K", url:"https://www.amazon.com/dp/B0HGFBDG6K",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41Iu6d5trSL._AC_US600_.jpg",
+  group:"wireless", price:59.49, rating:4.2, reviews:639, lqs:80, lb:83, oct:1083, nov:1477, rev:106536,
+  feat:"1.5 L / 6.3 杯｜智能定时｜温度可调"},
+ {name:"BYLTRNOW 1.5 L 黑色", brand:"BYLTRNOW", asin:"B0HFVHVQKS", url:"https://www.amazon.com/dp/B0HFVHVQKS",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/518Te1Y3mNL._AC_US600_.jpg",
+  group:"wireless", price:69.98, rating:4.7, reviews:490, lqs:96, lb:35, oct:793, nov:2338, rev:202845,
+  feat:"1.5 L｜标称 27,000mAh"},
+ {name:"GAOCO 6.75 杯", brand:"GAOCO", asin:"B0G3PBYB6D", url:"https://www.amazon.com/dp/B0G3PBYB6D",
+  img:"https://m.media-amazon.com/images/I/4147jH+Dy7L._AC_US600_.jpg",
+  group:"wireless", price:35.99, rating:4.1, reviews:185, lqs:80, lb:263, oct:587, nov:320, rev:13434,
+  feat:"6.75 杯｜标称 16,000mAh｜预约加热｜保温包"},
+ {name:"Buddew 1.5 L", brand:"Buddew", asin:"B09G2X39MK", url:"https://www.amazon.com/dp/B09G2X39MK",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41HQskWJ0ZL._AC_US600_.jpg",
+  group:"plugin", price:23.97, rating:4.5, reviews:7793, lqs:80, lb:6, oct:7214, nov:9363, rev:224150,
+  feat:"1.5 L｜304 不锈钢｜标称 100W｜12/24/110V"},
+ {name:"TRAVELISIMO 1.5 L", brand:"TRAVELISIMO", asin:"B07GVM3ZLK", url:"https://www.amazon.com/dp/B07GVM3ZLK",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/4126S6MDRBL._AC_US600_.jpg",
+  group:"plugin", price:39.99, rating:4.5, reviews:26116, lqs:79, lb:2, oct:10112, nov:11128, rev:419303,
+  feat:"1.5 L｜标称 100W｜12/24/110V"},
+ {name:"SOHIDA 1.5 L", brand:"SOHIDA", asin:"B0CS9L17ZR", url:"https://www.amazon.com/dp/B0CS9L17ZR",
+  img:"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41IeecWJJSL._AC_US600_.jpg",
+  group:"plugin", price:21.99, rating:4.5, reviews:4438, lqs:91, lb:15, oct:6081, nov:8050, rev:167038,
+  feat:"1.5 L｜标称 80W｜插电加热"},
+ {name:"DUPASU 1.8 L", brand:"DUPASU", asin:"B09P1KRB66", url:"https://www.amazon.com/dp/B09P1KRB66",
+  img:"https://m.media-amazon.com/images/I/519iBcG--bL._AC_US600_.jpg",
+  group:"plugin", price:29.99, rating:4.5, reviews:4966, lqs:100, lb:7, oct:5738, nov:421, rev:15152,
+  feat:"1.8 L｜插电加热"}
+];
+
+var TREND = [
+ ["2025-12",237,45499],["2026-01",308,58923],["2026-02",272,51413],["2026-03",231,43116],
+ ["2026-04",217,42417],["2026-05",273,50964],["2026-06",515,96660],["2026-07",327,61427],
+ ["2026-08",461,85769],["2026-09",366,74551],["2026-10",453,91941],["2026-11",546,104472]
+];
+
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent,x,y,str,attrs){ var t=el("text",Object.assign({x:x,y:y},attrs||{}),parent); t.textContent=str; return t; }
+function fmt(n){ return n.toLocaleString("en-US"); }
+function fmtK(n){ return n>=10000 ? "$"+(n/10000).toFixed(1)+"万" : "$"+fmt(n); }
+
+/* ================= 图1：G1 趋势 ================= */
+(function(){
+  var svg=document.getElementById("chartTrend");
+  var W=960,H=340,ml=52,mr=64,mt=26,mb=44, iw=W-ml-mr, ih=H-mt-mb;
+  var maxU=600, maxR=110000;
+  // gridlines + left axis (units)
+  [0,150,300,450,600].forEach(function(v){
+    var y=mt+ih-(v/maxU)*ih;
+    el("line",{x1:ml,y1:y,x2:ml+iw,y2:y,"class":"grid-line"},svg);
+    txt(svg,ml-8,y+4,fmt(v),{"class":"axis-label","text-anchor":"end"});
+  });
+  [0,25000,50000,75000,100000].forEach(function(v){
+    var y=mt+ih-(v/maxR)*ih;
+    txt(svg,ml+iw+8,y+4,fmtK(v),{"class":"axis-label","text-anchor":"start"});
+  });
+  el("line",{x1:ml,y1:mt,x2:ml,y2:mt+ih,"class":"axis"},svg);
+  el("line",{x1:ml+iw,y1:mt,x2:ml+iw,y2:mt+ih,"class":"axis"},svg);
+  el("line",{x1:ml,y1:mt+ih,x2:ml+iw,y2:mt+ih,"class":"axis"},svg);
+  var bw=iw/TREND.length;
+  var pts=[];
+  TREND.forEach(function(d,i){
+    var x=ml+bw*i+bw/2;
+    var h=(d[1]/maxU)*ih, y=mt+ih-h;
+    el("rect",{x:x-bw*0.3,y:y,width:bw*0.6,height:h,fill:"#f4a261",rx:3},svg);
+    txt(svg,x,y-5,fmt(d[1]),{"class":"bar-label","text-anchor":"middle"});
+    txt(svg,x,mt+ih+16,d[0].slice(2),{"class":"axis-label","text-anchor":"middle"});
+    pts.push([x, mt+ih-(d[2]/maxR)*ih]);
+  });
+  var path="M"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L");
+  el("path",{d:path,fill:"none",stroke:"#b42318","stroke-width":2.2},svg);
+  pts.forEach(function(p){ el("circle",{cx:p[0],cy:p[1],r:3.4,fill:"#b42318"},svg); });
+  // legend
+  el("rect",{x:ml+8,y:8,width:12,height:12,fill:"#f4a261",rx:2},svg);
+  txt(svg,ml+26,18,"估算销量（台，左轴）",{"class":"axis-label"});
+  el("line",{x1:ml+170,y1:14,x2:ml+196,y2:14,stroke:"#b42318","stroke-width":2.2},svg);
+  el("circle",{cx:ml+183,cy:14,r:3,fill:"#b42318"},svg);
+  txt(svg,ml+202,18,"估算销售额（美元，右轴）",{"class":"axis-label"});
+})();
+
+/* ================= 图2：无线竞品 11 月横条 ================= */
+(function(){
+  var svg=document.getElementById("chartBar");
+  var data=PRODUCTS.filter(function(p){return p.group==="wireless"||p.group==="main";})
+                   .slice().sort(function(a,b){return b.nov-a.nov;});
+  var W=470,ml=118,mr=56,mt=8,mb=8, rowH=36, H=mt+mb+rowH*data.length;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  var iw=W-ml-mr, max=5600;
+  data.forEach(function(p,i){
+    var y=mt+rowH*i+6, h=rowH-14;
+    var w=Math.max((p.nov/max)*iw,2);
+    var isG1=(p.group==="main");
+    txt(svg,ml-8,y+h/2+4,p.name.replace(" 黑色","").replace(" Gen 2",""),{"class":"axis-label","text-anchor":"end","font-size":"11px"});
+    el("rect",{x:ml,y:y,width:w,height:h,fill:isG1?"#b42318":"#e76f51",rx:3,opacity:isG1?1:.85},svg);
+    txt(svg,ml+w+6,y+h/2+4,fmt(p.nov),{"class":"bar-label","font-size":"11px"});
+  });
+})();
+
+/* ================= 图3：价格 × 销量散点 ================= */
+(function(){
+  var svg=document.getElementById("chartScatter");
+  var data=PRODUCTS.filter(function(p){return p.group!=="variant";});
+  var W=470,H=330,ml=52,mr=14,mt=30,mb=42, iw=W-ml-mr, ih=H-mt-mb;
+  var maxP=250, maxS=12000;
+  [0,3000,6000,9000,12000].forEach(function(v){
+    var y=mt+ih-(v/maxS)*ih;
+    el("line",{x1:ml,y1:y,x2:ml+iw,y2:y,"class":"grid-line"},svg);
+    txt(svg,ml-6,y+4,fmt(v),{"class":"axis-label","text-anchor":"end"});
+  });
+  [0,50,100,150,200,250].forEach(function(v){
+    var x=ml+(v/maxP)*iw;
+    txt(svg,x,mt+ih+16,"$"+v,{"class":"axis-label","text-anchor":"middle"});
+  });
+  el("line",{x1:ml,y1:mt,x2:ml,y2:mt+ih,"class":"axis"},svg);
+  el("line",{x1:ml,y1:mt+ih,x2:ml+iw,y2:mt+ih,"class":"axis"},svg);
+  data.forEach(function(p){
+    var x=ml+(p.price/maxP)*iw, y=mt+ih-(p.nov/maxS)*ih;
+    var isG1=(p.group==="main");
+    if(p.group==="plugin"){
+      el("rect",{x:x-5,y:y-5,width:10,height:10,fill:"#2a9d8f",opacity:.9},svg);
+    }else{
+      el("circle",{cx:x,cy:y,r:isG1?7:5.5,fill:isG1?"#b42318":"#e76f51",
+        stroke:isG1?"#7f1d1d":"none","stroke-width":isG1?2:0,opacity:isG1?1:.85},svg);
+    }
+    var short={main:"G1 $189.99",wireless:p.brand,plugin:p.brand}[p.group];
+    var anchor="middle", dy=-9;
+    if(p.brand==="EAST OAK"){dy=-10;}
+    if(p.brand==="TRAVELISIMO"){dy=-10;}
+    if(p.brand==="GAOCO"){dy=14;}
+    if(p.brand==="DUPASU"){dy=14;}
+    if(p.brand==="SOHIDA"){dy=14;}
+    txt(svg,x,y+dy,short,{"class":"axis-label","text-anchor":anchor,"font-size":"9.5px","font-weight":isG1?700:400});
+  });
+  // legend
+  var ly=12;
+  el("circle",{cx:ml+4,cy:ly-4,r:5,fill:"#b42318",stroke:"#7f1d1d","stroke-width":2},svg);
+  txt(svg,ml+14,ly,"G1（主品）",{"class":"axis-label"});
+  el("circle",{cx:ml+86,cy:ly-4,r:5,fill:"#e76f51"},svg);
+  txt(svg,ml+96,ly,"无线竞品",{"class":"axis-label"});
+  el("rect",{x:ml+160,y:ly-9,width:10,height:10,fill:"#2a9d8f"},svg);
+  txt(svg,ml+176,ly,"插电替代",{"class":"axis-label"});
+})();
+
+/* ================= 表格：渲染 + 排序 + 筛选 ================= */
+var curFilter="all", sortKey=null, sortDir=-1;
+var GROUP_LABEL={main:'<span class="pill p-main">主品</span>',variant:'<span class="pill p-var">同父体变体</span>',
+  wireless:'<span class="pill p-wl">无线竞品</span>',plugin:'<span class="pill p-plug">插电替代</span>'};
+
+function imgCell(p){
+  return '<div class="prod-cell">'+
+    '<img class="prod-img" loading="lazy" alt="" src="'+p.img+'" onerror="this.outerHTML=this.dataset.fb" '+
+    'data-fb=\'<div class="img-fallback">'+p.brand+'<br>'+p.asin+'</div>\'>'+
+    '<div><div style="font-weight:600">'+p.name+'</div>'+
+    '<div class="asin"><a href="'+p.url+'" target="_blank" rel="noopener">'+p.asin+' ↗</a></div></div></div>';
+}
+function render(){
+  var rows=PRODUCTS.filter(function(p){
+    if(curFilter==="all") return true;
+    if(curFilter==="wireless") return p.group==="wireless"||p.group==="main"||p.group==="variant";
+    return p.group==="plugin";
+  });
+  if(sortKey){
+    rows=rows.slice().sort(function(a,b){
+      var av=a[sortKey], bv=b[sortKey];
+      if(av==null) return 1; if(bv==null) return -1;
+      return (av-bv)*sortDir;
+    });
+  }
+  var html="";
+  rows.forEach(function(p){
+    var isVar=p.group==="variant";
+    var cls=p.group==="main"?' class="g1row"':(isVar?' class="variant"':'');
+    html+='<tr'+cls+'>'+
+      '<td>'+imgCell(p)+'</td>'+
+      '<td>'+GROUP_LABEL[p.group]+'</td>'+
+      '<td class="num">$'+p.price.toFixed(2)+'</td>'+
+      '<td class="num">'+p.rating.toFixed(1)+'</td>'+
+      '<td class="num">'+fmt(p.reviews)+'</td>'+
+      '<td class="num">'+p.lqs+'</td>'+
+      '<td class="num">'+p.lb+'</td>'+
+      (isVar?'<td class="num" colspan="2" style="text-align:center;color:#8494a7">计入同一父体</td>'
+            :'<td class="num">'+fmt(p.nov)+'</td><td class="num">$'+fmt(p.rev)+'</td>')+
+      '<td class="feat">'+p.feat+'</td>'+
+    '</tr>';
+  });
+  document.getElementById("listingBody").innerHTML=html;
+}
+document.querySelectorAll(".fbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".fbtn").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active"); curFilter=b.dataset.filter; render();
+  });
+});
+document.querySelectorAll("th.sortable").forEach(function(th){
+  th.addEventListener("click",function(){
+    var k=th.dataset.key;
+    if(sortKey===k){ sortDir=-sortDir; } else { sortKey=k; sortDir=-1; }
+    document.querySelectorAll("th.sortable .arrow").forEach(function(a){a.textContent="";});
+    th.querySelector(".arrow").textContent=sortDir===-1?"▼":"▲";
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>
