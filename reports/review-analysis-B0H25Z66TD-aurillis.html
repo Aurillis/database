@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>评论分析报告 · B0H25Z66TD · Electric Portable Bidet</title>
+<style>
+  :root{
+    --bg:#f8f6fc;
+    --card:#ffffff;
+    --ink:#121212;
+    --ink-2:#4b4557;
+    --muted:#8d8798;
+    --line:#ece7f4;
+    --brand:#8a68de;
+    --brand-2:#b9a1f8;
+    --brand-soft:#f3eeff;
+    --green:#17a673;
+    --green-soft:#e8f7f0;
+    --red:#e0526f;
+    --red-soft:#fdeef1;
+    --amber:#e39b28;
+    --amber-soft:#fff5e3;
+    --blue:#7b5cd6;
+    --shadow:0 6px 22px rgba(70,45,110,.06),0 1px 3px rgba(70,45,110,.05);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  /* progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--green));z-index:100;transition:width .08s linear}
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1120px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;white-space:nowrap}
+  .logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:13px}
+  .asin-pill{margin-left:auto;font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:5px 11px;border-radius:20px;font-family:ui-monospace,monospace}
+  /* nav */
+  .navwrap{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:51px;z-index:89}
+  .nav{max-width:1120px;margin:auto;padding:0 22px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:12.5px;color:var(--ink-2);text-decoration:none;padding:11px 11px;white-space:nowrap;border-bottom:2px solid transparent;transition:.18s}
+  .nav a:hover{color:var(--brand)}
+  .nav a.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+  /* layout */
+  main{max-width:1120px;margin:auto;padding:30px 22px 70px}
+  /* hero */
+  .hero{background:linear-gradient(135deg,#5b3fa8 0%,#8459d6 55%,#a480ec 100%);border-radius:22px;padding:34px 36px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(122,90,200,.25)}
+  .hero::after{content:"";position:absolute;right:-50px;top:-70px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.09)}
+  .hero::before{content:"";position:absolute;right:90px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero .hero-top{display:flex;align-items:center;gap:28px;position:relative;z-index:1;flex-wrap:wrap}
+  .hero .pimg{width:132px;height:132px;object-fit:contain;background:#fff;border-radius:16px;padding:8px;flex:none;box-shadow:0 8px 22px rgba(40,20,80,.22)}
+  .hero .hero-main{flex:1;min-width:280px}
+  .hero .eyebrow{font-size:12px;letter-spacing:2px;opacity:.85;text-transform:uppercase;font-weight:600}
+  .hero h1{font-size:24px;line-height:1.4;margin:10px 0 14px;max-width:760px;position:relative;z-index:1}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;opacity:.95;position:relative;z-index:1}
+  .hero .meta b{font-weight:600}
+  .hero .score{text-align:center;flex:none;min-width:120px}
+  .hero .score .num{font-size:46px;font-weight:800;line-height:1}
+  .hero .score .stars{color:#ffd76a;font-size:15px;letter-spacing:2px}
+  .hero .score .cnt{font-size:11px;opacity:.85;margin-top:3px}
+  /* kpi */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:-26px 18px 34px;position:relative;z-index:2}
+  .kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .kpi .v{font-size:26px;font-weight:800;color:var(--brand);line-height:1.1}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .kpi .sub{font-size:11px;color:var(--green);margin-top:2px}
+  /* section */
+  section{background:var(--card);border-radius:var(--radius);padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sec-no{width:30px;height:30px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+  .sec-head h2{font-size:18px;font-weight:700}
+  h3{font-size:15px;font-weight:700;margin:22px 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  h3::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--brand)}
+  p{color:var(--ink-2);font-size:14px;margin:8px 0}
+  /* tag */
+  .tag{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:20px;background:var(--brand-soft);color:var(--brand);margin:3px 5px 3px 0;font-weight:500}
+  .tag.g{background:var(--green-soft);color:#0f8a63}
+  .tag.r{background:var(--red-soft);color:#c94361}
+  .tag.a{background:var(--amber-soft);color:#b57a10}
+  .tag.n{background:#f2eff6;color:#756e80}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;background:#faf8fd}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  .kv td:first-child{width:120px;color:var(--muted);font-weight:500}
+  /* two col */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  /* bars */
+  .bars{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:120px 1fr 66px;align-items:center;gap:12px;font-size:13px}
+  .bar-row .name{color:var(--ink-2)}
+  .bar-row .track{background:#f2eef8;border-radius:8px;height:20px;overflow:hidden;position:relative}
+  .bar-row .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#ac92f7,#c9b4fa);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+  .bar-row .fill.g{background:linear-gradient(90deg,#5fd1b0,#17a673)}
+  .bar-row .fill.r{background:linear-gradient(90deg,#f08aa3,#e0526f)}
+  .bar-row .fill.a{background:linear-gradient(90deg,#f0bd5e,#e39b28)}
+  .bar-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;font-size:12.5px}
+  /* donut block */
+  .donut-wrap{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .donut{width:180px;height:180px;border-radius:50%;flex:none;position:relative}
+  .donut .hole{position:absolute;inset:30px;background:var(--card);border-radius:50%;display:grid;place-items:center;text-align:center}
+  .donut .hole b{font-size:26px;color:var(--brand);line-height:1}
+  .donut .hole span{font-size:11px;color:var(--muted)}
+  .legend{display:flex;flex-direction:column;gap:9px;font-size:13px;min-width:180px}
+  .legend .li{display:flex;align-items:center;gap:9px}
+  .legend .sw{width:12px;height:12px;border-radius:3px;flex:none}
+  .legend .li .nm{flex:1;color:var(--ink-2)}
+  .legend .li .pc{font-weight:600;font-variant-numeric:tabular-nums}
+  /* callout */
+  .summary{background:linear-gradient(135deg,#eef0ff,#f0eaff);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:16px 20px;color:var(--ink-2);font-size:14px}
+  .insight{background:#faf8fd;border:1px dashed #e3d9f2;border-radius:12px;padding:14px 18px;font-size:14px;color:var(--ink-2);margin:12px 0}
+  .insight b{color:var(--brand)}
+  /* quote */
+  .quote{background:#f9f7fc;border-left:3px solid var(--brand-2);border-radius:0 8px 8px 0;padding:12px 16px;margin:12px 0;font-size:13.5px;color:var(--ink-2);font-style:italic}
+  .quote .src{display:block;margin-top:8px;font-style:normal;font-size:11.5px;color:var(--muted)}
+  /* risk cards */
+  .risk-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+  .risk-card .top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .risk-card .top h4{font-size:15px}
+  .risk-card p{font-size:13.5px}
+  /* scenario */
+  .scn{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;background:linear-gradient(180deg,#fff,#fbf9ff)}
+  .scn h4{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .scn .badge{width:24px;height:24px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .scn .expr{font-size:13px;color:var(--ink-2);background:var(--brand-soft);border-radius:8px;padding:9px 13px;margin-bottom:12px}
+  .scn .row{display:grid;grid-template-columns:70px 1fr;gap:6px 12px;font-size:13px}
+  .scn .row .k{color:var(--muted)}
+  .scn .row .v{color:var(--ink-2)}
+  /* diverge */
+  .diverge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .dcard{border-radius:12px;padding:14px 16px}
+  .dcard.pos{background:var(--green-soft)}
+  .dcard.neg{background:var(--red-soft)}
+  .dcard .t{font-size:13px;font-weight:700;margin-bottom:6px}
+  .dcard.pos .t{color:#0f8a63}
+  .dcard.neg .t{color:#c94361}
+  .dcard p{font-size:13px}
+  .split{height:9px;border-radius:6px;overflow:hidden;display:flex;margin:10px 0 4px;font-size:0}
+  .split .p{background:var(--green)}
+  .split .n{background:var(--red)}
+  /* journey */
+  .journey{display:flex;flex-direction:column;gap:10px}
+  .jrow{display:grid;grid-template-columns:110px 1fr;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .jrow .stage{font-weight:700;font-size:13.5px;color:var(--brand)}
+  .jrow .stage small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}
+  .jrow .content{font-size:12.5px;color:var(--ink-2)}
+  .jrow .content .pos{color:#0f8a63}
+  .jrow .content .neg{color:#c94361}
+  .jrow .content .rsk{color:#b57a10}
+  /* empty */
+  .empty{color:var(--muted);font-size:13px;background:#faf8fd;border-radius:8px;padding:10px 14px}
+  /* footer */
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 20px 40px}
+  /* backtop */
+  #toTop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(122,90,200,.35);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+  #toTop.show{opacity:1;pointer-events:auto}
+  /* responsive */
+  @media(max-width:760px){
+    .grid2,.diverge{grid-template-columns:1fr}
+    .hero{padding:26px 22px}.hero h1{font-size:19px}.hero .hero-top{gap:16px}.hero .pimg{width:96px;height:96px}.hero .score{text-align:left;margin-top:4px}
+    .kpis{margin:-20px 8px 26px}
+    section{padding:20px 18px}
+    .bar-row{grid-template-columns:96px 1fr 56px;gap:8px;font-size:12px}
+    .topbar-in{padding:10px 16px}.logo .txt{display:none}
+    .jrow{grid-template-columns:1fr}
+  }
+  @media print{#progress,.topbar,.navwrap,#toTop{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar"><div class="topbar-in">
+  <div class="logo"><span class="dot">A+</span><span class="txt">Amazon 评论分析报告</span></div>
+  <span class="asin-pill">ASIN · B0H25Z66TD</span>
+</div></header>
+
+<div class="navwrap"><nav class="nav" id="nav">
+  <a href="#s1">商品信息</a><a href="#s2">样本</a><a href="#s3">摘要</a><a href="#s4">反馈分布</a>
+  <a href="#s5">结构总览</a><a href="#s6">差评根因</a><a href="#s7">情境洞察</a><a href="#s8">分歧点</a>
+  <a href="#s9">用户旅程</a><a href="#s10">反馈簇</a><a href="#s11">少数反馈</a><a href="#s12">样本来源</a>
+</nav></div>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-top">
+      <img class="pimg" src="assets/product.jpg" alt="Electric Portable Bidet · Sky Blue 产品主图">
+      <div class="hero-main">
+        <div class="eyebrow">Customer Review Intelligence</div>
+        <h1>Electric Portable Bidet for Travel &amp; Outdoor Camping, Sky Blue</h1>
+        <div class="meta">
+          <span>品牌 <b>WeWi HLTH</b></span>
+          <span>站点 <b>US</b></span>
+          <span>类目 <b>Bidets / Bidet Parts</b></span>
+          <span>分析样本 <b>67 条评论</b></span>
+        </div>
+      </div>
+      <div class="score">
+        <div class="num">4.0</div>
+        <div class="stars">★★★★☆</div>
+        <div class="cnt">100 条评分</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">67</div><div class="l">有效评论样本</div><div class="sub">100% 有效</div></div>
+    <div class="kpi"><div class="v">32</div><div class="l">VP  verified 购买</div><div class="sub">占样本 47.8%</div></div>
+    <div class="kpi"><div class="v">18</div><div class="l">图评数量</div></div>
+    <div class="kpi"><div class="v">73.1%</div><div class="l">5 星好评占比</div><div class="sub">49 / 67 条</div></div>
+    <div class="kpi"><div class="v">82.1%</div><div class="l">满意 + 非常推荐</div></div>
+  </div>
+
+  <!-- S1 -->
+  <section id="s1"><div class="sec-head"><div class="sec-no">1</div><h2>商品信息</h2></div>
+    <table class="kv">
+      <tr><td>商品标题</td><td>Electric Portable Bidet for Travel &amp; Outdoor Camping, Sky Blue</td></tr>
+      <tr><td>类目</td><td>Tools &amp; Home Improvement › Kitchen &amp; Bath Fixtures › Bathroom Fixtures › Bidet &amp; Bidet Parts › Bidets</td></tr>
+      <tr><td>ASIN</td><td>B0H25Z66TD</td></tr>
+      <tr><td>品牌</td><td>WeWi HLTH</td></tr>
+      <tr><td>站点</td><td>US</td></tr>
+      <tr><td>商品评分</td><td>4.0 ★（100 条评分）</td></tr>
+    </table>
+    <h3>商品卖点</h3>
+    <table>
+      <tr><th>#</th><th>卖点</th></tr>
+      <tr><td>01</td><td><b>Discreet &amp; Whisper-Quiet for Public Use</b> — 升级低噪电机，办公室/公共洗手间也能私密使用；口袋式可折叠设计可放入手袋或行李箱，适合旅行、露营、办公。</td></tr>
+      <tr><td>02</td><td><b>3 Tailored Modes for Gentle Personal Cleansing</b> — Soft（产后/敏感肌）、Strong（日常有效清洁）、Gentle（舒缓）三档，稳定靶向水流，替代传统 peri bottle。</td></tr>
+      <tr><td>03</td><td><b>Never Run Out of Water: Universal Bottle Compatibility</b> — 配 6.4 fl oz 水杯，并可外接标准 28mm 饮料瓶，随时扩大水量。</td></tr>
+      <tr><td>04</td><td><b>1600mAh USB-C Long Battery Life</b> — 单次充电约 200 次使用，USB-C 可用充电宝或笔记本充电；首次使用建议充满。</td></tr>
+      <tr><td>05</td><td><b>IPX7 Waterproof &amp; Smart Motor Protection</b> — 整机 IPX7 防水可直接冲洗；断水时 1–2 秒内自动停机保护电机。</td></tr>
+    </table>
+  </section>
+
+  <!-- S2 -->
+  <section id="s2"><div class="sec-head"><div class="sec-no">2</div><h2>样本说明</h2></div>
+    <div class="kpis" style="margin:0 0 8px;position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">67</div><div class="l">样本数</div></div>
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">67</div><div class="l">原始评论</div></div>
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">67</div><div class="l">有效评论</div></div>
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">32</div><div class="l">VP</div></div>
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">18</div><div class="l">图评</div></div>
+      <div class="kpi" style="box-shadow:none;border-color:var(--line)"><div class="v">2</div><div class="l">视频</div></div>
+    </div>
+    <p>目标 ASIN / 变体 ASIN / 分析时间均未提供（原文标记为 “-”）。本次分析基于 67 条评论。</p>
+  </section>
+
+  <!-- S3 -->
+  <section id="s3"><div class="sec-head"><div class="sec-no">3</div><h2>评论摘要</h2></div>
+    <div class="summary">产品在旅行、露营及办公场景中因<b>便携静音</b>和<b>强劲水压</b>受到广泛好评，外接瓶口功能有效解决了储水限制；但需注意部分<b>浅螺纹水瓶可能存在适配兼容性问题</b>，且个别用户反映<b>按键响应不够灵敏</b>。</div>
+    <div class="grid2" style="margin-top:20px">
+      <div>
+        <h3>好评集中</h3>
+        <span class="tag g">便携收纳设计</span><span class="tag g">续航能力强</span><span class="tag g">运行静音</span><span class="tag g">水压强劲</span><span class="tag g">通用瓶口适配</span>
+      </div>
+      <div>
+        <h3>差评集中</h3>
+        <span class="tag r">水箱容量有限</span><span class="tag r">特定瓶口不匹配</span><span class="tag r">按键控制不灵敏</span><span class="tag r">水压感知存在分歧</span>
+      </div>
+    </div>
+    <h3>需关注风险</h3>
+    <span class="tag a">部分浅螺纹水瓶接口不匹配导致漏水</span>
+    <span class="tag a">交互按键响应迟钝或逻辑失效</span>
+    <span class="tag a">低电量状态下水压可能自动衰减</span>
+  </section>
+
+  <!-- S4 -->
+  <section id="s4"><div class="sec-head"><div class="sec-no">4</div><h2>用户反馈分布</h2></div>
+    <div class="grid2">
+      <div>
+        <h3>用户认可点</h3>
+        <div class="bars" id="bars-pos">
+          <div class="bar-row"><span class="name">便携收纳设计</span><div class="track"><div class="fill g" data-w="100"></div></div><span class="val">32.8% · 22</span></div>
+          <div class="bar-row"><span class="name">续航能力强</span><div class="track"><div class="fill g" data-w="100"></div></div><span class="val">32.8% · 22</span></div>
+          <div class="bar-row"><span class="name">运行静音</span><div class="track"><div class="fill g" data-w="77"></div></div><span class="val">25.4% · 17</span></div>
+          <div class="bar-row"><span class="name">水压强劲</span><div class="track"><div class="fill g" data-w="64"></div></div><span class="val">20.9% · 14</span></div>
+          <div class="bar-row"><span class="name">通用瓶口适配</span><div class="track"><div class="fill g" data-w="45"></div></div><span class="val">14.9% · 10</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>差评痛点</h3>
+        <div class="bars" id="bars-neg">
+          <div class="bar-row"><span class="name">水箱容量有限</span><div class="track"><div class="fill r" data-w="100"></div></div><span class="val">10.4% · 7</span></div>
+          <div class="bar-row"><span class="name">水压偏弱</span><div class="track"><div class="fill r" data-w="58"></div></div><span class="val">6.0% · 4</span></div>
+          <div class="bar-row"><span class="name">瓶口不匹配</span><div class="track"><div class="fill r" data-w="58"></div></div><span class="val">6.0% · 4</span></div>
+          <div class="bar-row"><span class="name">按键控制不灵敏</span><div class="track"><div class="fill r" data-w="29"></div></div><span class="val">3.0% · 2</span></div>
+          <div class="bar-row"><span class="name">运行噪音大</span><div class="track"><div class="fill r" data-w="14"></div></div><span class="val">1.5% · 1</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:14px;font-size:12px;color:var(--muted)">条形长度按组内核对归一化呈现，标注为原始占比与样本数。</p>
+  </section>
+
+  <!-- S5 -->
+  <section id="s5"><div class="sec-head"><div class="sec-no">5</div><h2>评论结构总览</h2></div>
+    <div class="grid2">
+      <div>
+        <h3>样本星级构成</h3>
+        <div class="donut-wrap">
+          <div class="donut" id="starDonut"><div class="hole"><b>73%</b><span>5 星占比</span></div></div>
+          <div class="legend">
+            <div class="li"><span class="sw" style="background:#17a673"></span><span class="nm">5 星</span><span class="pc">49 · 73.1%</span></div>
+            <div class="li"><span class="sw" style="background:#a9e5d3"></span><span class="nm">4 星</span><span class="pc">8 · 11.9%</span></div>
+            <div class="li"><span class="sw" style="background:#e8b45a"></span><span class="nm">3 星</span><span class="pc">5 · 7.5%</span></div>
+            <div class="li"><span class="sw" style="background:#e0526f"></span><span class="nm">1 星</span><span class="pc">5 · 7.5%</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>评论情绪结构</h3>
+        <div class="donut-wrap">
+          <div class="donut" id="emoDonut"><div class="hole"><b>82%</b><span>正向情绪</span></div></div>
+          <div class="legend">
+            <div class="li"><span class="sw" style="background:#17a673"></span><span class="nm">非常推荐</span><span class="pc">27 · 40.3%</span></div>
+            <div class="li"><span class="sw" style="background:#a9e5d3"></span><span class="nm">满意</span><span class="pc">28 · 41.8%</span></div>
+            <div class="li"><span class="sw" style="background:#e0526f"></span><span class="nm">强烈不满</span><span class="pc">5 · 7.5%</span></div>
+            <div class="li"><span class="sw" style="background:#eda9b8"></span><span class="nm">不满意</span><span class="pc">3 · 4.5%</span></div>
+            <div class="li"><span class="sw" style="background:#dcd6e6"></span><span class="nm">中性 / 无判断</span><span class="pc">2+2 · 6.0%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>评价主题</h3>
+    <table>
+      <tr><th>评价主题</th><th>提及量（占比）</th><th>低 / 3★ / 高</th><th>关联均星</th></tr>
+      <tr><td>功能性能</td><td>48（71.6%）</td><td>3 / 3 / 42</td><td>4.5</td></tr>
+      <tr><td>场景用途</td><td>30（44.8%）</td><td>0 / 0 / 30</td><td>4.9</td></tr>
+      <tr><td>设计外观</td><td>18（26.9%）</td><td>2 / 1 / 15</td><td>4.2</td></tr>
+      <tr><td>感官表现</td><td>17（25.4%）</td><td>0 / 1 / 16</td><td>4.8</td></tr>
+      <tr><td>规格适配</td><td>15（22.4%）</td><td>1 / 3 / 11</td><td>4.1</td></tr>
+      <tr><td>操作使用</td><td>13（19.4%）</td><td>2 / 1 / 10</td><td>4.2</td></tr>
+      <tr><td>质量可靠性</td><td>11（16.4%）</td><td>1 / 1 / 9</td><td>4.4</td></tr>
+      <tr><td>价格价值</td><td>5（7.5%）</td><td>0 / 0 / 5</td><td>5.0</td></tr>
+      <tr><td>包装交付</td><td>2（3.0%）</td><td>0 / 0 / 2</td><td>5.0</td></tr>
+      <tr><td>材质工艺</td><td>2（3.0%）</td><td>0 / 0 / 2</td><td>5.0</td></tr>
+    </table>
+    <div class="bars" id="bars-topic" style="margin-top:14px">
+      <div class="bar-row"><span class="name">功能性能</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">71.6%</span></div>
+      <div class="bar-row"><span class="name">场景用途</span><div class="track"><div class="fill" data-w="63"></div></div><span class="val">44.8%</span></div>
+      <div class="bar-row"><span class="name">设计外观</span><div class="track"><div class="fill" data-w="38"></div></div><span class="val">26.9%</span></div>
+      <div class="bar-row"><span class="name">感官表现</span><div class="track"><div class="fill" data-w="35"></div></div><span class="val">25.4%</span></div>
+      <div class="bar-row"><span class="name">规格适配</span><div class="track"><div class="fill" data-w="31"></div></div><span class="val">22.4%</span></div>
+      <div class="bar-row"><span class="name">操作使用</span><div class="track"><div class="fill" data-w="27"></div></div><span class="val">19.4%</span></div>
+      <div class="bar-row"><span class="name">质量可靠性</span><div class="track"><div class="fill" data-w="23"></div></div><span class="val">16.4%</span></div>
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section id="s6"><div class="sec-head"><div class="sec-no">6</div><h2>差评根因与风险</h2></div>
+    <div class="risk-card">
+      <div class="top"><h4>6.1 通用接口的细分兼容性失效风险</h4><span class="tag r">适配问题</span><span class="tag n">相关样本 4 条</span></div>
+      <p>虽然宣传支持标准 28mm 瓶口，但在面对部分品牌常用的“浅螺纹”瓶口时，由于螺纹深度不匹配导致漏水或无法安装。</p>
+      <p>接口螺纹设计的宽容度可能未覆盖全球市场中所有瓶口的工业标准偏差，尤其是针对特定浅螺纹规格的水瓶适配性不足。</p>
+      <p>作为核心卖点之一，“无限续水”在实际操作中的不确定性会直接导致用户对产品核心价值产生怀疑。</p>
+      <div style="margin:10px 0"><span class="tag">瓶口不匹配</span><span class="tag">户外露营</span><span class="tag">国际/酒店旅行</span></div>
+      <div class="quote">doesn't work with the shallow threads that are common on most water bottles<span class="src">评论 ID：USRDE8WBQOA3YKY · 评分 3 星</span></div>
+    </div>
+    <div class="risk-card">
+      <div class="top"><h4>6.2 交互按键的制造工艺或逻辑稳定性隐忧</h4><span class="tag r">质量缺陷</span><span class="tag n">相关样本 2 条</span></div>
+      <p>部分用户反馈电源键和模式切换键存在响应迟钝、逻辑错乱的问题，导致开机或调节模式受阻。</p>
+      <p>可能源于内部微动开关的密封质量问题或固件逻辑判定的 Bug，导致按键按下后无法有效触发电路响应。</p>
+      <p>按键是产品的唯一交互入口，其失灵会直接造成产品“不可用”，是导致 1 星差评的致命因素。</p>
+      <div style="margin:10px 0"><span class="tag">按键控制不灵敏</span><span class="tag">首次使用即损坏</span></div>
+      <div class="quote">The dealbreaker is the buttons. They're deeply unreliable, responding maybe one out of every six to eight presses<span class="src">评论 ID：USR1E3MZG95D05ML · 评分 1 星</span></div>
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section id="s7"><div class="sec-head"><div class="sec-no">7</div><h2>使用情境洞察</h2></div>
+    <div class="scn">
+      <h4><span class="badge">1</span>7.1 跨国旅行中的习惯补偿与卫生保障</h4>
+      <div class="expr">国际旅行者 在 缺乏智能卫浴设施的西方国家或旅馆 为了 维持原有的清洁习惯 获得了满意的便携体验</div>
+      <div class="row">
+        <span class="k">谁 / 环境</span><span class="v">国际旅行者 · 西方国家酒店、国际旅途</span>
+        <span class="k">任务 / 目标</span><span class="v">日常如厕清洁 · 在没有固定式洗屁屁机的环境下保持卫生</span>
+        <span class="k">正向信号</span><span class="v"><span class="tag g">便携收纳设计</span><span class="tag g">续航能力强</span><span class="tag g">水压强劲</span></span>
+        <span class="k">样本</span><span class="v">4 条</span>
+      </div>
+      <div class="insight"><b>洞察：</b>在国际旅行中，用户将此产品视为解决跨文化卫浴设施差异的“救命稻草”，高便携性和可靠续航是该场景的核心驱动力。</div>
+      <div class="quote">saved my life in colombia... especially on a two-week trip<span class="src">评论 ID：USRNUTON40HKC8B · 评分 5 星</span></div>
+    </div>
+    <div class="scn">
+      <h4><span class="badge">2</span>7.2 户外露营中的简易卫生维护</h4>
+      <div class="expr">露营爱好者 在 缺乏水源和现代卫浴的野外 为了 个人身体清洁 通过外接水瓶功能解决了水源焦虑</div>
+      <div class="row">
+        <span class="k">谁 / 环境</span><span class="v">露营/户外活动者 · 露营地、野外环境</span>
+        <span class="k">任务 / 目标</span><span class="v">野外如厕清洁 · 在艰苦环境下依然能进行高效冲洗</span>
+        <span class="k">正向信号</span><span class="v"><span class="tag g">通用瓶口适配</span><span class="tag g">运行静音</span><span class="tag g">便携收纳设计</span></span>
+        <span class="k">负向信号</span><span class="v"><span class="tag r">瓶口不匹配</span></span>
+        <span class="k">样本</span><span class="v">4 条</span>
+      </div>
+      <div class="insight"><b>洞察：</b>露营场景下，用户对水资源极为敏感，外接瓶口功能成为该产品的竞争优势，但特定水瓶的兼容性失效仍是潜在痛点。</div>
+      <div class="quote">handle real-world use at a campsite<span class="src">评论 ID：USR15H5N0R9DU2M3 · 评分 5 星</span></div>
+    </div>
+    <div class="scn">
+      <h4><span class="badge">3</span>7.3 办公室及公共场所的隐蔽清洁</h4>
+      <div class="expr">上班族 在 共享办公室或公共洗手间 为了 保护隐私且不引起注意 利用电机的低分贝特性完成任务</div>
+      <div class="row">
+        <span class="k">谁 / 环境</span><span class="v">上班族/公共场所使用者 · 共享办公室洗手间、公共卫生间</span>
+        <span class="k">任务 / 目标</span><span class="v">私密个人护理 · 安静、不被他人察觉地完成清洁</span>
+        <span class="k">正向信号</span><span class="v"><span class="tag g">运行静音</span><span class="tag g">便携收纳设计</span></span>
+        <span class="k">负向信号</span><span class="v"><span class="tag r">运行噪音大</span></span>
+        <span class="k">样本</span><span class="v">4 条</span>
+      </div>
+      <div class="insight"><b>洞察：</b>静音表现直接转化为社交层面的“私密保障”，是促使用户将其长期放置在通勤包或办公桌内的关键。</div>
+      <div class="quote">public restrooms<span class="src">评论 ID：USR2WUCVFZ50TNRJ · 评分 5 星</span></div>
+    </div>
+    <div class="scn">
+      <h4><span class="badge">4</span>7.4 产后及术后特殊医疗护理</h4>
+      <div class="expr">产后妇女或术后患者 在 家庭护理阶段 为了 温和清洁敏感区域 替代传统的普通冲洗瓶</div>
+      <div class="row">
+        <span class="k">谁 / 环境</span><span class="v">产后妇女、手部手术患者 · 家庭护理、医院</span>
+        <span class="k">任务 / 目标</span><span class="v">私处护理、术后清洁 · 获得比手动冲洗瓶更持续、更卫生的水流</span>
+        <span class="k">正向信号</span><span class="v"><span class="tag g">水压强劲</span><span class="tag g">IPX7防水</span></span>
+        <span class="k">负向信号</span><span class="v"><span class="tag r">水压偏弱</span></span>
+        <span class="k">样本</span><span class="v">4 条</span>
+      </div>
+      <div class="insight"><b>洞察：</b>作为传统洗液瓶（Peri Bottle）的升级版，自动喷水减少了操作负担，水压的温和度与持续性是该人群关注的重点。</div>
+      <div class="quote">Bought this for husband to use after hand surgeries.<span class="src">评论 ID：USR2QETEJVT5V6JJ · 评分 4 星</span></div>
+    </div>
+  </section>
+
+  <!-- S8 -->
+  <section id="s8"><div class="sec-head"><div class="sec-no">8</div><h2>评价分歧点</h2></div>
+    <div class="risk-card">
+      <div class="top"><h4>8.1 便携式设备的水压：“意外强劲”还是“聊胜于无”？</h4><span class="tag a">正向为主</span><span class="tag n">相关评论 5 条</span></div>
+      <div class="split"><div class="p" style="width:77%"></div><div class="n" style="width:23%"></div></div>
+      <p style="font-size:12px;color:var(--muted)">正向 77% / 负向 23%　·　正向样本 14 / 负向样本 4</p>
+      <div class="diverge">
+        <div class="dcard pos"><div class="t">正向表达</div><p>多数用户认为对于电池驱动的便携设备而言，三档压力表现令人惊喜，清洁力足够。　<span class="tag g">水压强劲</span></p></div>
+        <div class="dcard neg"><div class="t">负向表达</div><p>少数用户将其与家用固定坐便器相比，认为水流量极低，即使最高档位也无法满足清洁需求。　<span class="tag r">水压偏弱</span></p></div>
+      </div>
+      <div class="insight"><b>分歧根源：</b>用户对“便携式”设备水压基准线的期待不同——一方以差旅应急为基准，另一方以居家全尺寸体验为基准。当前样本中大多数用户持宽容且满意态度。</div>
+    </div>
+    <div class="risk-card">
+      <div class="top"><h4>8.2 外接瓶口方案：便利性与兼容性限制的冲突</h4><span class="tag a">正向为主</span><span class="tag n">相关评论 4 条</span></div>
+      <div class="split"><div class="p" style="width:71%"></div><div class="n" style="width:29%"></div></div>
+      <p style="font-size:12px;color:var(--muted)">正向 71% / 负向 29%　·　正向样本 10 / 负向样本 4</p>
+      <div class="diverge">
+        <div class="dcard pos"><div class="t">正向表达</div><p>多数用户成功连接大容量矿泉水瓶，解决了续航焦虑。　<span class="tag g">通用瓶口适配</span></p></div>
+        <div class="dcard neg"><div class="t">负向表达</div><p>部分用户发现产品无法锁死或适配常见的浅螺纹瓶口。　<span class="tag r">瓶口不匹配</span></p></div>
+      </div>
+      <div class="insight"><b>分歧根源：</b>“标准”二字在不同品牌瓶装水上的工业定义存在差异，导致部分用户体验断层；当前结论受限于用户所在地区的瓶装水标准分布。</div>
+    </div>
+  </section>
+
+  <!-- S9 -->
+  <section id="s9"><div class="sec-head"><div class="sec-no">9</div><h2>用户旅程反馈</h2></div>
+    <div class="journey">
+      <div class="jrow"><div class="stage">清洁维护<small>3 条 · 低样本线索</small></div><div class="content"><span class="pos">正向：</span>运行静音 2；续航能力强 2；水压强劲 1；通用瓶口适配 1　·　<span class="neg">负向：</span>暂无稳定标签</div></div>
+      <div class="jrow"><div class="stage">开箱初印象<small>3 条 · 低样本线索</small></div><div class="content">暂无稳定标签</div></div>
+      <div class="jrow"><div class="stage">首次使用<small>28 条</small></div><div class="content"><span class="pos">正向：</span>水压强劲 8；运行静音 7；续航能力强 5；便携收纳设计 5<br><span class="neg">负向：</span>水箱容量有限 4；瓶口不匹配 3；按键控制不灵敏 2；水压偏弱 2　·　<span class="rsk">风险：</span>首次使用即损坏 1</div></div>
+      <div class="jrow"><div class="stage">长期使用<small>29 条</small></div><div class="content"><span class="pos">正向：</span>续航能力强 15；便携收纳设计 11；运行静音 8；通用瓶口适配 7<br><span class="neg">负向：</span>水压偏弱 2；水箱容量有限 2；瓶口不匹配 1；运行噪音大 1　·　<span class="rsk">风险：</span>低电量性能衰减 1</div></div>
+      <div class="jrow"><div class="stage">收货包装<small>2 条 · 低样本线索</small></div><div class="content"><span class="pos">正向：</span>运行静音 1　·　<span class="neg">负向：</span>暂无稳定标签</div></div>
+      <div class="jrow"><div class="stage">收纳携带<small>12 条 · 样本较少</small></div><div class="content"><span class="pos">正向：</span>便携收纳设计 10；运行静音 5；续航能力强 4；水压强劲 3<br><span class="neg">负向：</span>水箱容量有限 1</div></div>
+    </div>
+  </section>
+
+  <!-- S10 -->
+  <section id="s10"><div class="sec-head"><div class="sec-no">10</div><h2>主要反馈簇</h2></div>
+    <div class="risk-card">
+      <div class="top"><h4>10.1 公共场所与旅行场景下的高度私密性模式</h4><span class="tag">场景/阶段模式</span><span class="tag g">verified</span><span class="tag n">相关 4 条 · 证据 1 条</span></div>
+      <p>用户在办公室或国际旅行等对私密性要求极高的场景中，通过“运行静音”与“便携收纳”两个维度的叠加，形成了稳定的满意度评价模式。</p>
+      <p>解释了产品为何能通过“不尴尬”这一隐性心理需求获得高分，而不仅仅是因为功能好用；结合运行分贝的感官反馈与空间占用物理属性，在特定环境中得到验证。</p>
+      <div style="margin:10px 0"><span class="tag">运行静音</span><span class="tag">便携收纳设计</span><span class="tag">办公室/公共场所</span><span class="tag">国际/酒店旅行</span></div>
+      <div class="quote">Whisper-Quiet motor is the best feature—it completely saves you from that loud, buzzing mechanical sound<span class="src">评论 ID：USR15H5N0R9DU2M3 · 评分 5 星</span></div>
+    </div>
+    <div class="risk-card">
+      <div class="top"><h4>10.2 强清洁性能与储水短板的共存博弈</h4><span class="tag">混合体验</span><span class="tag g">verified</span><span class="tag n">相关 4 条 · 证据 1 条</span></div>
+      <p>产品的高效电机提供了超出预期的水压，但同时也加速了自带水箱的消耗，导致用户必须频繁加水或转而依赖外接瓶口。</p>
+      <p>揭示了产品在追求“清洁力”时牺牲了“单次使用时长”，用户不得不通过外接水瓶这一补偿行为平衡体验；跨越功能性能与规格设计两个维度。</p>
+      <div style="margin:10px 0"><span class="tag">水压强劲</span><span class="tag">水箱容量有限</span><span class="tag">通用瓶口适配</span></div>
+      <div class="quote">I filled the container to full, and tested it at full power. It drained the water in around 35 seconds.<span class="src">评论 ID：USRTL9D5RIMF1UD · 评分 4 星</span></div>
+    </div>
+  </section>
+
+  <!-- S11 -->
+  <section id="s11"><div class="sec-head"><div class="sec-no">11</div><h2>少数但值得关注的反馈</h2></div>
+    <div class="risk-card">
+      <div class="top"><h4>11.1 低电量下的性能强制“锁档”现象</h4><span class="tag a">边缘场景</span><span class="tag g">verified</span><span class="tag n">相关 1 条 · 证据 1 条</span></div>
+      <p>该线索揭示了电池管理系统的潜在逻辑：电量低于 50% 时自动降档以延长续航，但牺牲了使用一致性。当前仅由 1 位细心用户明确指出，需验证是否为普遍固件逻辑。</p>
+      <div style="margin:10px 0"><span class="tag a">低电量性能衰减</span></div>
+      <div class="quote">as battery hit 50% water pressure automatically decreased to level 1 from level 3.<span class="src">评论 ID：USR1JJA5ZJHRNKL9 · 评分 3 星</span></div>
+    </div>
+    <div class="risk-card">
+      <div class="top"><h4>11.2 极端早期失效：初次使用即告负</h4><span class="tag r">信任破坏</span><span class="tag g">verified</span><span class="tag n">相关 1 条 · 证据 1 条</span></div>
+      <p>这是典型的产品质量信任破坏点，属于严重的开箱故障。在当前标准样本中出现频率极低，但反映了品控的边缘风险。</p>
+      <div style="margin:10px 0"><span class="tag r">首次使用即损坏</span></div>
+      <div class="quote">Broke after first use. Terrible product.<span class="src">评论 ID：USR1TEQ3HYZ4JLJI · 评分 1 星</span></div>
+    </div>
+  </section>
+
+  <!-- S12 -->
+  <section id="s12"><div class="sec-head"><div class="sec-no">12</div><h2>样本来源补充</h2></div>
+    <div class="grid2">
+      <div><h3>ASIN 来源分布</h3><div class="empty">原文未提供数据（表格为空）</div></div>
+      <div><h3>变体分布</h3><div class="empty">原文未提供数据（表格为空）</div></div>
+    </div>
+    <div class="quote" style="margin-top:16px">原始评论保存在本地任务目录，通过 review_id 与结构化结果关联。</div>
+  </section>
+</main>
+
+<footer>Amazon 评论分析报告 · 基于卖家精灵 AI 评论分析整理 · ASIN B0H25Z66TD · 生成于网页版</footer>
+<button id="toTop" title="返回顶部">↑</button>
+
+<script>
+  // progress bar
+  const bar=document.getElementById('progress');
+  const toTop=document.getElementById('toTop');
+  function onScroll(){
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    bar.style.width=p+'%';
+    toTop.classList.toggle('show',h.scrollTop>400);
+    highlight();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  // nav active highlight
+  const links=[...document.querySelectorAll('#nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  function highlight(){
+    let idx=0;
+    secs.forEach((s,i)=>{if(s && s.getBoundingClientRect().top<=120)idx=i});
+    links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+  }
+
+  // animate bars on view
+  const fills=[...document.querySelectorAll('.fill[data-w]')];
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';io.unobserve(e.target)}})
+  },{threshold:.3});
+  fills.forEach(f=>io.observe(f));
+
+  // donuts
+  function donut(el,segments){
+    let acc=0;const stops=segments.map(([c,v])=>{const s=acc;acc+=v;return `${c} ${s}% ${acc}%`}).join(',');
+    el.style.background=`conic-gradient(${stops})`;
+  }
+  donut(document.getElementById('starDonut'),[['#17a673',73.1],['#a9e5d3',11.9],['#e8b45a',7.5],['#e0526f',7.5]]);
+  donut(document.getElementById('emoDonut'),[['#17a673',41.8],['#a9e5d3',40.3],['#eda9b8',4.5],['#e0526f',7.5],['#dcd6e6',5.9]]);
+
+  onScroll();
+</script>
+</body>
+</html>
