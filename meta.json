@@ -61,6 +61,13 @@
           "icon": "fas fa-folder",
           "parentId": "c-0z5spblc",
           "updatedAt": 1795674264956
+        },
+        {
+          "id": "c-gvzjgkwc",
+          "name": "便携式清洗器",
+          "icon": "fas fa-folder",
+          "parentId": "c-0z5spblc",
+          "updatedAt": 1797330995696
         }
       ]
     },
@@ -167,6 +174,13 @@
       "icon": "fas fa-folder",
       "parentId": "c-0z5spblc",
       "updatedAt": 1795674264956
+    },
+    {
+      "id": "c-gvzjgkwc",
+      "name": "便携式清洗器",
+      "icon": "fas fa-folder",
+      "parentId": "c-0z5spblc",
+      "updatedAt": 1797330995696
     }
   ],
   "fileCats": {
